@@ -102,7 +102,7 @@ final class SyncOrdersHandler implements JobHandler
             $this->queue->push(
                 self::TYPE,
                 ['channel' => $channel],
-                dedupeKey: self::dedupeKey($channel) . ':' . substr(hash('sha256', $cursor ?? ''), 0, 16),
+                dedupeKey: self::dedupeKey($channel) . ':' . substr(hash('sha256', $page->nextCursor), 0, 16),
             );
         }
 
