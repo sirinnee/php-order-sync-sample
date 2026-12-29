@@ -1,0 +1,38 @@
+{
+  "orders": [
+    {
+      "id": "NT-50001",
+      "status": "paid",
+      "currency": "USD",
+      "total_cents": 42900,
+      "customer_email": "it-team@example.com",
+      "placed_at": "2026-12-28T09:15:00-08:00",
+      "lines": [
+        { "sku": "WS-C3850-48P-L", "quantity": 1, "unit_price_cents": 39900 },
+        { "sku": "SFP-10G-SR", "quantity": 2, "unit_price_cents": 1500 }
+      ]
+    },
+    {
+      "id": "NT-50002",
+      "status": "shipped",
+      "currency": "USD",
+      "total_cents": 12500,
+      "customer_email": null,
+      "placed_at": "2026-12-28T10:02:00-08:00",
+      "lines": [
+        { "sku": "MR46-HW", "quantity": 1, "unit_price_cents": 12500 }
+      ]
+    },
+    {
+      "id": "NT-50003'; DROP TABLE orders; --",
+      "status": "paid",
+      "currency": "USD",
+      "total_cents": 100,
+      "placed_at": "2026-12-28T11:00:00-08:00",
+      "lines": [
+        { "sku": "TEST", "quantity": 1, "unit_price_cents": 100 }
+      ]
+    }
+  ],
+  "next_cursor": null
+}

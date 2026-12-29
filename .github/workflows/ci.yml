@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: order_sync
+          MARIADB_USER: order_sync
+          MARIADB_PASSWORD: order_sync
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, curl, json
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Check for known vulnerable dependencies
+        run: composer audit
+
+      - name: Syntax check
+        run: find src bin public tests dev -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Static analysis (PHPStan level 8)
+        run: composer analyse
+
+      - name: Unit tests
+        run: vendor/bin/phpunit --testsuite unit
+
+      - name: Migrations, then integration tests against MariaDB
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_NAME: order_sync
+          DB_USER: order_sync
+          DB_PASSWORD: order_sync
+        run: vendor/bin/phpunit --testsuite integration
